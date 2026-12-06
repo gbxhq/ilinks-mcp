@@ -369,11 +369,12 @@ export class IlinksClient {
     });
   }
 
-  async publishVibe({ slug, title, description, archive }) {
+  async publishVibe({ slug, title, description, category, archive }) {
     const form = new FormData();
     form.set('slug', slug);
     form.set('title', title);
     form.set('description', description);
+    form.set('category', category);
     form.set('archive', new Blob([archive], { type: 'application/zip' }), 'vibe.zip');
     return this.request('/api/v1/vibes', { method: 'POST', body: form, redirect: 'error' });
   }

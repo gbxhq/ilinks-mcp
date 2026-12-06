@@ -1,6 +1,6 @@
 {
   "name": "ilinks-mcp",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "description": "iLinks / Navly 官方 Model Context Protocol (MCP) 服务，支持用自然语言管理书签、笔记和分类，并发布 Vibe 静态作品。",
   "type": "module",
   "main": "src/index.js",

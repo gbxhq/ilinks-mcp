@@ -40,7 +40,7 @@
 | | `ilinks_create_note` | 发布新笔记（Markdown，单篇上限 1,000 字，配图仅限外链），自动预检共享容量 | ✅ 满额拦截 |
 | | `ilinks_update_note` | 修改已有笔记的正文内容、所属分类或权重（限 1,000 字） | - |
 | | `ilinks_delete_note` | 删除笔记（立即释放 1 个内容容量配额） | - |
-| **Vibe 作品** | `ilinks_publish_vibe` | 发布独立 HTML 文件或静态站点目录。再次使用同一路径会更新原作品 | 静态包校验 |
+| **Vibe 作品** | `ilinks_publish_vibe` | 发布独立 HTML 文件或静态站点目录，可选择作品分类并附带 PNG 网页缩略图 | 静态包校验 |
 | | `ilinks_list_vibes` | 查看自己的作品及发布状态 | - |
 | | `ilinks_unpublish_vibe` | 撤下指定作品的公开访问 | - |
 | **认证配置** | `ilinks_configure_auth` | 运行时动态配置或切换当前 Token | - |

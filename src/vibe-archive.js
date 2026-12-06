@@ -8,6 +8,8 @@ const MAX_ARCHIVE_BYTES = 20 * MiB;
 const MAX_EXPANDED_BYTES = 50 * MiB;
 const MAX_FILE_BYTES = 10 * MiB;
 const MAX_FILES = 500;
+const THUMBNAIL_ASSET_PATH = '__ilinks/preview.png';
+const PNG_SIGNATURE = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
 const STATIC_EXTENSIONS = new Set(
   '.html .htm .css .js .mjs .cjs .json .map .webmanifest .txt .xml .csv .wasm .svg .png .jpg .jpeg .gif .webp .avif .ico .bmp .woff .woff2 .ttf .otf .eot .mp3 .m4a .ogg .oga .wav .aac .flac .mp4 .webm .ogv .vtt .pdf'.split(' ')
 );
@@ -40,7 +42,47 @@ async function readStaticFile(filename, relativePath, expected) {
   }
 }
 
-export async function createVibeArchive(projectPath) {
+async function addThumbnail(files, thumbnailPath, expandedBytes) {
+  if (!thumbnailPath) return expandedBytes;
+  if (!path.isAbsolute(thumbnailPath)) {
+    throw new Error('Use an absolute path to the PNG screenshot.');
+  }
+  if (Object.prototype.hasOwnProperty.call(files, THUMBNAIL_ASSET_PATH)) {
+    throw new Error(`The static project uses the reserved thumbnail path: ${THUMBNAIL_ASSET_PATH}`);
+  }
+  if (Object.keys(files).length >= MAX_FILES) {
+    throw new Error('A Vibe project supports up to 500 files, including its thumbnail.');
+  }
+
+  const resolved = path.resolve(thumbnailPath);
+  const info = await lstat(resolved);
+  if (!info.isFile()) throw new Error('The thumbnail must be a regular PNG file.');
+  const thumbnail = await readStaticFile(resolved, THUMBNAIL_ASSET_PATH, info);
+  if (thumbnail.length < 24 || !thumbnail.subarray(0, PNG_SIGNATURE.length).equals(PNG_SIGNATURE) ||
+      thumbnail.readUInt32BE(8) !== 13 || thumbnail.toString('ascii', 12, 16) !== 'IHDR') {
+    throw new Error('The thumbnail must be a valid PNG screenshot.');
+  }
+  const width = thumbnail.readUInt32BE(16);
+  const height = thumbnail.readUInt32BE(20);
+  if (!width || !height || width * height > 20_000_000) {
+    throw new Error('The PNG thumbnail dimensions are too large.');
+  }
+  if (expandedBytes + thumbnail.byteLength > MAX_EXPANDED_BYTES) {
+    throw new Error('The static website and thumbnail exceed 50 MiB before compression.');
+  }
+  files[THUMBNAIL_ASSET_PATH] = thumbnail;
+  return expandedBytes + thumbnail.byteLength;
+}
+
+function zipVibeFiles(files) {
+  const archive = zipSync(files, { level: 3 });
+  if (archive.byteLength > MAX_ARCHIVE_BYTES) {
+    throw new Error('The ZIP archive exceeds 20 MiB.');
+  }
+  return archive;
+}
+
+export async function createVibeArchive(projectPath, thumbnailPath = '') {
   const resolved = path.resolve(projectPath);
   const input = await lstat(resolved);
   if (input.isFile()) {
@@ -48,7 +90,10 @@ export async function createVibeArchive(projectPath) {
       throw new Error('Choose a standalone .html or .htm file, or a static output directory with index.html.');
     }
     const html = await readStaticFile(resolved, path.basename(resolved), input);
-    return zipSync({ 'index.html': html }, { level: 3 });
+    const files = Object.create(null);
+    files['index.html'] = html;
+    await addThumbnail(files, thumbnailPath, html.byteLength);
+    return zipVibeFiles(files);
   }
   if (!input.isDirectory()) {
     throw new Error('Choose a regular HTML file or static output directory. Symbolic links are unsupported.');
@@ -97,9 +142,6 @@ export async function createVibeArchive(projectPath) {
 
   await collect(root, '');
   if (!files['index.html']) throw new Error('index.html changed while packaging.');
-  const archive = zipSync(files, { level: 3 });
-  if (archive.byteLength > MAX_ARCHIVE_BYTES) {
-    throw new Error('The ZIP archive exceeds 20 MiB.');
-  }
-  return archive;
+  await addThumbnail(files, thumbnailPath, expandedBytes);
+  return zipVibeFiles(files);
 }

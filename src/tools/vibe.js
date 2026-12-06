@@ -2,6 +2,8 @@ import path from 'node:path';
 import { z } from 'zod';
 import { createVibeArchive } from '../vibe-archive.js';
 
+const vibeCategories = ['tools', 'games', 'creative', 'learning', 'lifestyle', 'other'];
+
 const slugSchema = z.string().trim().min(1).max(64).regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/)
   .describe('URL slug / 自定义路径，1–64 个小写字母、数字或分组短横线，例如 timer-demo');
 const validPublicText = (value, max) => !value.includes('\0') && [...value].length <= max;
@@ -15,7 +17,7 @@ export function registerVibeTools(server, client) {
 
   server.tool(
     'ilinks_publish_vibe',
-    '发布到 iLinks / Publish to Navly. Publish a standalone HTML file or a static output directory with a root index.html. For projects with local assets, pass the directory. Reusing the same slug updates the existing project. Only call this tool when the user requests public publishing. Use the MCP connection for the requested edition.',
+    '发布到 iLinks / Publish to Navly. Publish a standalone HTML file or a static output directory with a root index.html. For projects with local assets, pass the directory. Choose a category and, when available, include a PNG screenshot as the thumbnail. Reusing the same slug updates the existing project. Only call this tool when the user requests public publishing. Use the MCP connection for the requested edition.',
     {
       project_path: z.string().min(1).refine(path.isAbsolute, 'Use an absolute local file or directory path.')
         .describe('Absolute path to a self-contained HTML file or a static output directory, such as /path/to/project/dist. Do not pass a source repository containing server code or secrets.'),
@@ -23,15 +25,19 @@ export function registerVibeTools(server, client) {
       title: z.string().trim().min(1).refine(value => validPublicText(value, 120), 'Maximum 120 characters, without NUL.')
         .describe('Public project title / 公开显示的作品名称'),
       description: z.string().trim().refine(value => validPublicText(value, 500), 'Maximum 500 characters, without NUL.')
-        .default('').describe('Optional public description / 可选的作品简介')
+        .default('').describe('Optional public description / 可选的作品简介'),
+      category: z.enum(vibeCategories).default('other')
+        .describe('Choose one: tools, games, creative, learning, lifestyle, other / 选择分类：工具、游戏、创意、学习、生活、其他'),
+      thumbnail_path: z.string().trim().min(1).refine(path.isAbsolute, 'Use an absolute path to a PNG screenshot.')
+        .optional().describe('Optional absolute path to a PNG screenshot of the finished website. The image is packaged as the project thumbnail.')
     },
-    async ({ project_path, slug, title, description }) => {
+    async ({ project_path, slug, title, description, category, thumbnail_path }) => {
       try {
         if (!client.hasAuth()) {
           return reply(copy('请先在 iLinks 控制台的 AI 接入页配置 Token。', 'Configure your access token from the Navly console first.'), true);
         }
-        const archive = await createVibeArchive(project_path);
-        const project = await client.publishVibe({ slug, title, description, archive });
+        const archive = await createVibeArchive(project_path, thumbnail_path);
+        const project = await client.publishVibe({ slug, title, description, category, archive });
         if (!project?.url) {
           return reply(copy('发布请求已成功。请从「我的 Vibe 作品」查看链接。', 'The publish request succeeded. Find the link by listing your Vibe projects.'));
         }

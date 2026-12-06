@@ -40,7 +40,7 @@
 | | `ilinks_create_note` | 发布新笔记（Markdown，单篇上限 1,000 字，配图仅限外链），自动预检共享容量 | ✅ 满额拦截 |
 | | `ilinks_update_note` | 修改已有笔记的正文内容、所属分类或权重（限 1,000 字） | - |
 | | `ilinks_delete_note` | 删除笔记（立即释放 1 个内容容量配额） | - |
-| **Vibe 作品** | `ilinks_publish_vibe` | 发布独立 HTML 文件或静态站点目录，可选择作品分类并附带 PNG 网页缩略图 | 静态包校验 |
+| **Vibe 作品** | `ilinks_publish_vibe` | 发布独立 HTML 文件或静态站点目录，可选择作品分类并上传网页截图。再次使用同一路径会更新原作品 | 静态包校验 |
 | | `ilinks_list_vibes` | 查看自己的作品及发布状态 | - |
 | | `ilinks_unpublish_vibe` | 撤下指定作品的公开访问 | - |
 | **认证配置** | `ilinks_configure_auth` | 运行时动态配置或切换当前 Token | - |
@@ -52,6 +52,8 @@
 在 iLinks 控制台的「AI 接入」安装官方 Skill 并配置账号 Token。制作好作品后，对 Agent 说「把这个计时器发布到 iLinks，路径用 timer-demo」。海外版设置 `ILINKS_API_BASE=https://navly.me` 和 Navly 账号 Token，然后说 “Publish this timer to Navly using the path timer-demo.”
 
 单文件作品可直接告诉 Agent「把 timer.html 发布到 iLinks」，Skill 会将所选文件作为首页。作品若引用本地脚本、样式、图片等资源，请提供包含这些资源和入口 `index.html` 的构建目录（如 `dist`），并使用相对资源路径。发布目录中的内容会公开，请在构建前移除密钥与隐私数据。依赖后端程序、服务端渲染或数据库的作品需要先导出可独立运行的静态版。
+
+发布时 Agent 会截取真实网页首屏，建议使用 1200×900 视口，并通过可选的 `thumbnail_path` 参数提交 PNG、JPEG 或 WebP 截图的绝对路径。截图会随作品上传，供 Vibe 广场卡片展示。工具将截图保存为 ZIP 根目录的 `ilinks-preview.png`、`ilinks-preview.jpg` 或 `ilinks-preview.webp`，替换包内旧的同类预览文件。也可在构建目录根部直接提供这些文件。截图能力受限时仍可发布，广场会使用占位卡片。
 
 每个作品最多 500 个文件，单文件上限 10 MiB，ZIP 上限 20 MiB，解压后上限 50 MiB。用户自定义路径可用 1–64 个小写英文字母、数字和分隔短横线。发布后可通过 `ilinks.fun/<username>/vibe/<slug>` 或 `navly.me/<username>/vibe/<slug>` 分享。
 

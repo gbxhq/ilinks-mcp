@@ -17,10 +17,12 @@ export function registerVibeTools(server, client) {
 
   server.tool(
     'ilinks_publish_vibe',
-    '发布到 iLinks / Publish to Navly. Publish a standalone HTML file or a static output directory with a root index.html. For projects with local assets, pass the directory. Choose a category and, when available, include a PNG screenshot as the thumbnail. Reusing the same slug updates the existing project. Only call this tool when the user requests public publishing. Use the MCP connection for the requested edition.',
+    '发布到 iLinks / Publish to Navly. Publish a standalone HTML file or a static output directory with a root index.html. For projects with local assets, pass the directory. Choose a category and provide a real website screenshot with thumbnail_path for its Vibe Plaza card. Reusing the same slug updates the existing project. Only call this tool when the user requests public publishing. Use the MCP connection for the requested edition.',
     {
       project_path: z.string().min(1).refine(path.isAbsolute, 'Use an absolute local file or directory path.')
         .describe('Absolute path to a self-contained HTML file or a static output directory, such as /path/to/project/dist. Do not pass a source repository containing server code or secrets.'),
+      thumbnail_path: z.string().trim().min(1).refine(path.isAbsolute, 'Use an absolute local screenshot path.').optional()
+        .describe('Absolute path to a real website screenshot in PNG, JPEG, or WebP format. Prefer a 1200×900 first-screen capture. It is included in the public archive as ilinks-preview.png, .jpg, or .webp. If screenshot capture is unavailable, omit this field to publish with a placeholder card.'),
       slug: slugSchema,
       title: z.string().trim().min(1).refine(value => validPublicText(value, 120), 'Maximum 120 characters, without NUL.')
         .describe('Public project title / 公开显示的作品名称'),
@@ -28,8 +30,6 @@ export function registerVibeTools(server, client) {
         .default('').describe('Optional public description / 可选的作品简介'),
       category: z.enum(vibeCategories).default('other')
         .describe('Choose one: tools, games, creative, learning, lifestyle, other / 选择分类：工具、游戏、创意、学习、生活、其他'),
-      thumbnail_path: z.string().trim().min(1).refine(path.isAbsolute, 'Use an absolute path to a PNG screenshot.')
-        .optional().describe('Optional absolute path to a PNG screenshot of the finished website. The image is packaged as the project thumbnail.')
     },
     async ({ project_path, slug, title, description, category, thumbnail_path }) => {
       try {

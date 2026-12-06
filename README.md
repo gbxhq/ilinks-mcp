@@ -1,6 +1,6 @@
 # iLinks 官方 MCP 服务 (`ilinks-mcp`)
 
-`ilinks-mcp` 是 iLinks 导航官方基于 [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) 标准协议构建的 AI Agent 书签管理服务。
+`ilinks-mcp` 是 iLinks / Navly 的官方 [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) 服务，支持书签、笔记管理和 Vibe 静态作品发布。
 
 无论您使用的是 **WorkBuddy**、各类桌面 AI 助手，还是自建的 Agent 系统，都可以直接接入。您只需要像平常聊天一样对 Agent 发出自然语言指令，就能完成书签与文件夹的检索、添加、智能归类、更新、删除与容量治理。
 
@@ -40,9 +40,20 @@
 | | `ilinks_create_note` | 发布新笔记（Markdown，单篇上限 1,000 字，配图仅限外链），自动预检共享容量 | ✅ 满额拦截 |
 | | `ilinks_update_note` | 修改已有笔记的正文内容、所属分类或权重（限 1,000 字） | - |
 | | `ilinks_delete_note` | 删除笔记（立即释放 1 个内容容量配额） | - |
+| **Vibe 作品** | `ilinks_publish_vibe` | 发布独立 HTML 文件或静态站点目录。再次使用同一路径会更新原作品 | 静态包校验 |
+| | `ilinks_list_vibes` | 查看自己的作品及发布状态 | - |
+| | `ilinks_unpublish_vibe` | 撤下指定作品的公开访问 | - |
 | **认证配置** | `ilinks_configure_auth` | 运行时动态配置或切换当前 Token | - |
 
 ---
+
+## 发布 Vibe 作品
+
+在 iLinks 控制台的「AI 接入」安装官方 Skill 并配置账号 Token。制作好作品后，对 Agent 说「把这个计时器发布到 iLinks，路径用 timer-demo」。海外版设置 `ILINKS_API_BASE=https://navly.me` 和 Navly 账号 Token，然后说 “Publish this timer to Navly using the path timer-demo.”
+
+单文件作品可直接告诉 Agent「把 timer.html 发布到 iLinks」，Skill 会将所选文件作为首页。作品若引用本地脚本、样式、图片等资源，请提供包含这些资源和入口 `index.html` 的构建目录（如 `dist`），并使用相对资源路径。发布目录中的内容会公开，请在构建前移除密钥与隐私数据。依赖后端程序、服务端渲染或数据库的作品需要先导出可独立运行的静态版。
+
+每个作品最多 500 个文件，单文件上限 10 MiB，ZIP 上限 20 MiB，解压后上限 50 MiB。用户自定义路径可用 1–64 个小写英文字母、数字和分隔短横线。发布后可通过 `ilinks.fun/<username>/vibe/<slug>` 或 `navly.me/<username>/vibe/<slug>` 分享。
 
 ## 📝 轻笔记排版与格式规范
 
@@ -51,7 +62,7 @@
    - 单篇最长支持 **1,000 字**（数据库、后端 API、前端编辑器与 MCP 工具层严格设防）。超出将坚决拒绝并提示用户精简。
 2. **Markdown 语法与标题**：笔记正文全面支持标准 Markdown 语法（标题、列表、代码块、表格等）。系统会自动提取**首行非空文本**作为笔记标题。
 3. **图片仅限公网外链（无内置图床）**：
-   - iLinks 系统定位为轻量书签与便签体系，**不提供本地图片二进制文件上传服务**；
+   - iLinks 轻笔记的配图使用公网链接；
    - 笔记中如需配图，**必须使用标准 Markdown 公网图片外链**：`![图片描述](https://example.com/pic.png)`；
    - **严禁嵌入 Base64 Data URL 图片**（单张图片 Base64 即可超出 1,000 字并导致保存失败，工具层已内置自动拦截防护）。
 

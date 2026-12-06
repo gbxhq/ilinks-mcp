@@ -123,7 +123,8 @@ export class IlinksClient {
       const response = await fetch(url, {
         method: options.method || 'GET',
         headers,
-        body
+        body,
+        redirect: options.redirect
       });
 
       if (!response.ok) {
@@ -365,6 +366,28 @@ export class IlinksClient {
     return await this.request(`/api/v1/notes/posts?id=${id}`, {
       method: 'DELETE',
       body: { id: Number(id) }
+    });
+  }
+
+  async publishVibe({ slug, title, description, archive }) {
+    const form = new FormData();
+    form.set('slug', slug);
+    form.set('title', title);
+    form.set('description', description);
+    form.set('archive', new Blob([archive], { type: 'application/zip' }), 'vibe.zip');
+    return this.request('/api/v1/vibes', { method: 'POST', body: form, redirect: 'error' });
+  }
+
+  async listVibes({ limit, offset }) {
+    const query = new URLSearchParams({ limit, offset });
+    return this.request(`/api/v1/vibes/mine?${query}`, { redirect: 'error' });
+  }
+
+  async unpublishVibe({ username, slug }) {
+    const project = `${encodeURIComponent(username)}/${encodeURIComponent(slug)}`;
+    return this.request(`/api/v1/vibes/${project}/unpublish`, {
+      method: 'POST',
+      redirect: 'error'
     });
   }
 }

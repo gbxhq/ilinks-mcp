@@ -7,7 +7,7 @@ import path from 'path';
  * 轻量、异步、非阻塞，静默降级，绝不影响工具核心调用
  */
 
-let localVersion = '1.3.0';
+let localVersion = '1.4.0';
 try {
   const __dirname = path.dirname(fileURLToPath(import.meta.url));
   const pkg = JSON.parse(readFileSync(path.resolve(__dirname, '../package.json'), 'utf8'));

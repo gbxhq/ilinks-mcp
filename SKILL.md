@@ -1,8 +1,8 @@
 ---
 name: ilinks-bookmark-manager
-description: iLinks (炫猿导航) 官方智能书签与笔记管理专家技能。指导 Agent 通过自然语言管理用户的导航书签、分类文件夹与笔记便签，遵循严格操作频控与容量配额治理。
+description: iLinks (炫猿导航) / Navly 官方 Skill。通过自然语言管理书签、文件夹和笔记，也支持将静态 HTML 项目作为 Vibe 作品公开发布、查看和撤下。
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
   triggers:
     - ilinks
     - 炫猿
@@ -12,11 +12,13 @@ metadata:
     - 存网址
     - 笔记
     - 便签
+    - 发布到 iLinks
+    - Publish to Navly
 ---
 
-# iLinks (炫猿导航) 智能书签与笔记管理指南
+# iLinks / Navly 书签、笔记与 Vibe 发布
 
-本技能指导 AI 工作伙伴（如 WorkBuddy、Antigravity、Cursor 等）高效、安全地通过 `ilinks-bookmarks` MCP 工具集管理用户的个人书签与笔记。
+通过 `ilinks-bookmarks` MCP 工具集管理个人书签与笔记、发布 Vibe 作品。
 
 ---
 
@@ -28,6 +30,15 @@ metadata:
   - “我的书签还有多少空间？”
   - “记一条笔记到我的导航...”
   - “搜一下我存过的关于 Python 的链接...”
+
+## 发布 Vibe 作品
+
+收到「发布到 iLinks」「Publish to Navly」或明确要求公开发布作品时，使用 `ilinks_publish_vibe`。在相应网站登录后，从「控制台 → AI 接入」获取 Token 并安装 MCP。iLinks 使用 `ILINKS_API_BASE=https://ilinks.fun`。Navly uses `ILINKS_API_BASE=https://navly.me` with a Navly token.
+
+1. 单文件作品可直接传入所选 `.html` 或 `.htm` 文件，工具会将这一个文件作为入口。若作品引用本地脚本、样式或图片，传入包含这些资源的构建目录，例如 `dist`。目录根部使用 `index.html` 作为入口，资源使用相对路径。将 JavaScript 依赖打包进作品，浏览器只加载随包提供的脚本。作品可带 HTML、CSS、浏览器 JavaScript、图片和字体。依赖服务器程序、后台运行环境或数据库的项目需先导出可独立运行的静态版本。
+2. 仅选择可公开的产物，把密钥、隐私数据和开发文件留在产物目录外。压缩包上限 20 MiB，解压后总计 50 MiB，最多 500 个文件，单文件上限 10 MiB。
+3. 用绝对路径传入 `project_path`，填写公开标题 `title` 和用户自定义的 `slug`，简介 `description` 可选。路径使用 1–64 个小写英文字母、数字和分隔短横线，例如 `timer-demo`。再次发布到同一路径会替换在线版本。用户有意更新已有作品时沿用该路径，新作品使用新路径。
+4. 发布成功后返回工具给出的链接，例如 `https://ilinks.fun/alice/vibe/timer-demo` 或 `https://navly.me/alice/vibe/timer-demo`。用 `ilinks_list_vibes` 查看自己的作品。收到明确撤下指令时，用 `ilinks_unpublish_vibe` 和对应的用户名、路径撤下作品。
 
 ---
 
@@ -96,7 +107,7 @@ metadata:
    - 必须使用标准 Markdown 语法排版（支持列表、表格、代码块、引用等）；
    - **首行规则**：首行非空文本将自动被系统提取作为笔记在导航列表中的主标题（推荐首行使用 `# 标题内容`）。
 3. **图片仅限公网外链（严禁 Base64）**：
-   - **无内置图床**：系统为轻量级导航便签架构，不提供本地图片文件上传或图床托管服务；
+   - **无内置图床**：笔记的配图使用公网链接；
    - **外链语法**：笔记中如需配图，必须引导用户提供或直接使用标准 Markdown 公网外链语法：
      `![图片说明](https://example.com/image.png)`
    - **严禁 Base64 嵌入**：严禁将图片转为 Base64 Data URL 写入正文，否则单张图片即可撑爆 1,000 字上限并导致保存失败。

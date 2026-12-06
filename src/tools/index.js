@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { getUpdateNotice } from '../updater.js';
+import { registerVibeTools } from './vibe.js';
 
 /**
  * 格式化配额文本
@@ -951,5 +952,7 @@ export function registerAllTools(server, client) {
       }
     }
   );
+
+  registerVibeTools(server, client);
 }
 

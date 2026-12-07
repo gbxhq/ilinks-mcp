@@ -17,12 +17,12 @@ export function registerVibeTools(server, client) {
 
   server.tool(
     'ilinks_publish_vibe',
-    '发布到 iLinks / Publish to Navly. Publish a standalone HTML file or a static output directory with a root index.html. For projects with local assets, pass the directory. Choose a category and provide a real website screenshot with thumbnail_path for its Vibe Plaza card. Reusing the same slug updates the existing project. Only call this tool when the user requests public publishing. Use the MCP connection for the requested edition.',
+    '发布到 iLinks / Publish to Navly. Publish a standalone HTML file or a static output directory with a root index.html. For projects with local assets, pass the directory. Choose a category. Every publish or update requires a real browser screenshot of this website in thumbnail_path. Reusing the same slug updates the existing project. Only call this tool when the user requests public publishing. Use the MCP connection for the requested edition.',
     {
       project_path: z.string().min(1).refine(path.isAbsolute, 'Use an absolute local file or directory path.')
         .describe('Absolute path to a self-contained HTML file or a static output directory, such as /path/to/project/dist. Do not pass a source repository containing server code or secrets.'),
-      thumbnail_path: z.string().trim().min(1).refine(path.isAbsolute, 'Use an absolute local screenshot path.').optional()
-        .describe('Absolute path to a real website screenshot in PNG, JPEG, or WebP format. Prefer a 1200×900 first-screen capture. It is included in the public archive as ilinks-preview.png, .jpg, or .webp. If screenshot capture is unavailable, omit this field to publish with a placeholder card.'),
+      thumbnail_path: z.string().trim().min(1).refine(path.isAbsolute, 'Use an absolute local screenshot path.')
+        .describe('Required absolute path to a real browser screenshot of this website in PNG, JPEG, or WebP format, up to 16 megapixels. Prefer a 1200×900 first-screen capture. Pause publishing and request a screenshot from the user if capture is unavailable.'),
       slug: slugSchema,
       title: z.string().trim().min(1).refine(value => validPublicText(value, 120), 'Maximum 120 characters, without NUL.')
         .describe('Public project title / 公开显示的作品名称'),

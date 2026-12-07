@@ -21,8 +21,11 @@ async function fixture(testContext) {
 test('publishes a static site, lists it and unpublishes it through MCP stdio', async t => {
   const projectPath = await fixture(t);
   const html = '<!doctype html><script type="module" src="./assets/作品.js"></script>';
+  const thumbnail = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGMQMgkDAAD4AJ3MaiF4AAAAAElFTkSuQmCC', 'base64');
+  const thumbnailPath = path.join(projectPath, 'ilinks-preview.png');
   await mkdir(path.join(projectPath, 'assets'));
   await writeFile(path.join(projectPath, 'index.html'), html);
+  await writeFile(thumbnailPath, thumbnail);
   await writeFile(path.join(projectPath, 'assets', '作品.js'), 'document.title = "作品";');
   await writeFile(path.join(projectPath, '.DS_Store'), 'Finder metadata');
 
@@ -56,8 +59,9 @@ test('publishes a static site, lists it and unpublishes it through MCP stdio', a
         assert.equal(form.get('description'), site.description);
         assert.equal(form.get('archive').type, 'application/zip');
         const files = unzipSync(new Uint8Array(await form.get('archive').arrayBuffer()));
-        assert.deepEqual(Object.keys(files).sort(), ['assets/作品.js', 'index.html']);
+        assert.deepEqual(Object.keys(files).sort(), ['assets/作品.js', 'ilinks-preview.png', 'index.html']);
         assert.equal(Buffer.from(files['index.html']).toString(), html);
+        assert.deepEqual(Buffer.from(files['ilinks-preview.png']), thumbnail);
         assert.equal(Buffer.from(files['assets/作品.js']).toString(), 'document.title = "作品";');
         data = site;
       } else if (request.url === '/api/v1/vibes/mine?limit=20&offset=0' && request.method === 'GET') {
@@ -92,11 +96,19 @@ test('publishes a static site, lists it and unpublishes it through MCP stdio', a
     stderr: 'pipe'
   }));
 
-  const tools = (await client.listTools()).tools.map(tool => tool.name);
+  const tools = (await client.listTools()).tools;
   for (const name of ['ilinks_publish_vibe', 'ilinks_list_vibes', 'ilinks_unpublish_vibe']) {
-    assert.ok(tools.includes(name));
+    assert.ok(tools.some(tool => tool.name === name));
   }
-  const publishArgs = { project_path: projectPath, slug: site.slug, title: site.title, description: site.description };
+  const publishTool = tools.find(tool => tool.name === 'ilinks_publish_vibe');
+  assert.ok(publishTool.inputSchema.required.includes('thumbnail_path'));
+  const projectArgs = { project_path: projectPath, slug: site.slug, title: site.title, description: site.description };
+  const missingThumbnail = await client.callTool({ name: 'ilinks_publish_vibe', arguments: projectArgs });
+  assert.equal(missingThumbnail.isError, true);
+  assert.match(missingThumbnail.content[0].text, /thumbnail_path/);
+  assert.equal(calls.length, 0, 'missing screenshots are rejected before making a request');
+
+  const publishArgs = { ...projectArgs, thumbnail_path: thumbnailPath };
   const publish = await client.callTool({ name: 'ilinks_publish_vibe', arguments: publishArgs });
   assert.ok(!publish.isError, publish.content[0].text);
   assert.ok(publish.content[0].text.includes(site.url));

@@ -2,7 +2,7 @@
 name: ilinks-bookmark-manager
 description: iLinks (炫猿导航) / Navly 官方 Skill。通过自然语言管理书签、文件夹和笔记，也支持将静态 HTML 项目作为 Vibe 作品公开发布、查看和撤下。
 metadata:
-  version: "1.5.0"
+  version: "1.6.0"
   triggers:
     - ilinks
     - 炫猿
@@ -38,7 +38,7 @@ metadata:
 1. 单文件作品可直接传入所选 `.html` 或 `.htm` 文件，工具会将这一个文件作为入口。若作品引用本地脚本、样式或图片，传入包含这些资源的构建目录，例如 `dist`。目录根部使用 `index.html` 作为入口，资源使用相对路径。将 JavaScript 依赖打包进作品，浏览器只加载随包提供的脚本。作品可带 HTML、CSS、浏览器 JavaScript、图片和字体。依赖服务器程序、后台运行环境或数据库的项目需先导出可独立运行的静态版本。
 2. 仅选择可公开的产物，把密钥、隐私数据和开发文件留在产物目录外。压缩包上限 20 MiB，解压后总计 50 MiB，最多 500 个文件，单文件上限 10 MiB。
 3. 根据作品功能选择 `category`：`tools`（工具）、`games`（游戏）、`creative`（创意）、`learning`（学习）、`lifestyle`（生活）或 `other`（其他）。
-4. 发布前在浏览器打开静态作品，截取真实网页首屏作为 Vibe 广场卡片的缩略图，建议视口为 1200×900，保存为 PNG、JPEG 或 WebP。通过 `thumbnail_path` 传入截图的绝对路径，与作品一并上传。截图文件计入现有文件数与体积限制。工具将其放入 ZIP 根目录的 `ilinks-preview.png`、`ilinks-preview.jpg` 或 `ilinks-preview.webp`，并替换包内旧的同类预览文件。也可以直接在构建目录根部提供上述文件。截图能力受限时可省略缩略图继续发布，广场使用占位卡片。
+4. 每次新发布或重新发布前，必须在浏览器中打开本次要发布的静态作品，截取真实网页首屏作为广场缩略图。建议使用 1200×900 视口，保存为 PNG、JPEG 或 WebP，最多 1600 万像素。通过必填的 `thumbnail_path` 传入截图的绝对路径。工具会把截图打包为 `ilinks-preview.png`、`ilinks-preview.jpg` 或 `ilinks-preview.webp`，计入作品的文件数及体积限制。请勿使用占位图、生成图或其他网页截图。无法获取真实截图时，暂停发布，请用户提供该作品的网页截图。
 5. 用绝对路径传入 `project_path`，填写公开标题 `title` 和用户自定义的 `slug`，简介 `description` 可选。路径使用 1–64 个小写英文字母、数字和分隔短横线，例如 `timer-demo`。再次发布到同一路径会替换在线版本。用户有意更新已有作品时沿用该路径，新作品使用新路径。
 6. 发布成功后返回工具给出的链接，例如 `https://ilinks.fun/alice/vibe/timer-demo` 或 `https://navly.me/alice/vibe/timer-demo`。用 `ilinks_list_vibes` 查看自己的作品。收到明确撤下指令时，用 `ilinks_unpublish_vibe` 和对应的用户名、路径撤下作品。
 

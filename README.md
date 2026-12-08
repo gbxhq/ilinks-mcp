@@ -55,7 +55,7 @@
 
 每次新发布或重新发布时，Agent 必须截取本次作品的真实网页首屏，通过必填参数 `thumbnail_path` 提交 PNG、JPEG 或 WebP 截图的绝对路径。建议使用 1200×900 视口，截图最多 1600 万像素。工具将截图保存为 ZIP 根目录的 `ilinks-preview.png`、`ilinks-preview.jpg` 或 `ilinks-preview.webp`，供 Vibe 广场卡片使用。无法截图时，请用户提供该作品的网页截图再发布。
 
-每个作品最多 500 个文件，单文件上限 10 MiB，ZIP 上限 20 MiB，解压后上限 50 MiB。用户自定义路径可用 1–64 个小写英文字母、数字和分隔短横线。发布后可通过 `ilinks.fun/<username>/vibe/<slug>` 或 `navly.me/<username>/vibe/<slug>` 分享。
+每个作品最多 500 个文件，单文件上限 10 MiB，ZIP 上限 20 MiB，解压后上限 50 MiB。用户自定义路径可用 1–64 个小写英文字母、数字和分隔短横线。发布后请分享工具返回的固定作品子域，例如 `alice-timer-demo.ilinks.fun` 或 `alice-timer-demo.navly.me`。
 
 ## 📝 轻笔记排版与格式规范
 

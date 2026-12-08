@@ -40,7 +40,7 @@ metadata:
 3. 根据作品功能选择 `category`：`tools`（工具）、`games`（游戏）、`creative`（创意）、`learning`（学习）、`lifestyle`（生活）或 `other`（其他）。
 4. 每次新发布或重新发布前，必须在浏览器中打开本次要发布的静态作品，截取真实网页首屏作为广场缩略图。建议使用 1200×900 视口，保存为 PNG、JPEG 或 WebP，最多 1600 万像素。通过必填的 `thumbnail_path` 传入截图的绝对路径。工具会把截图打包为 `ilinks-preview.png`、`ilinks-preview.jpg` 或 `ilinks-preview.webp`，计入作品的文件数及体积限制。请勿使用占位图、生成图或其他网页截图。无法获取真实截图时，暂停发布，请用户提供该作品的网页截图。
 5. 用绝对路径传入 `project_path`，填写公开标题 `title` 和用户自定义的 `slug`，简介 `description` 可选。路径使用 1–64 个小写英文字母、数字和分隔短横线，例如 `timer-demo`。再次发布到同一路径会替换在线版本。用户有意更新已有作品时沿用该路径，新作品使用新路径。
-6. 发布成功后返回工具给出的链接，例如 `https://ilinks.fun/alice/vibe/timer-demo` 或 `https://navly.me/alice/vibe/timer-demo`。用 `ilinks_list_vibes` 查看自己的作品。收到明确撤下指令时，用 `ilinks_unpublish_vibe` 和对应的用户名、路径撤下作品。
+6. 发布成功后原样返回工具给出的作品子域链接，例如 `https://alice-timer-demo.ilinks.fun/` 或 `https://alice-timer-demo.navly.me/`。用 `ilinks_list_vibes` 查看自己的作品。收到明确撤下指令时，用 `ilinks_unpublish_vibe` 和对应的用户名、路径撤下作品。
 
 ---
 

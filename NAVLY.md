@@ -47,6 +47,12 @@ This configuration downloads the current package from Navly. Set the token in th
 
 For versions with extension support, run `gemini extensions install https://github.com/gbxhq/ilinks-mcp`. Review the [manifest](./gemini-extension.json) and enter the Navly token only in the secure extension setting. The extension excludes the session-switching tool and leaves tool approvals enabled. Run `gemini mcp list` to inspect the connection.
 
+The first connection downloads dependencies from Navly, GitHub and the npm registry. Allow up to two minutes. If you see a network timeout, check access to these hosts and run `gemini mcp list` again. A connected server still needs a valid token for account operations.
+
+### Kiro
+
+Supply `NAVLY_TOKEN` to Kiro in a private environment, then use [Add Navly to Kiro](./README.md) at the top of the README. The link carries an environment variable reference and keeps automatic approvals off. Check the command before confirming. Run `navly_get_quota` to verify the account.
+
 ### Other local clients
 
 In Claude Desktop or Cursor, use the stdio settings above in your personal MCP configuration. In VS Code, use an `inputs` entry with `"type": "promptString"` and `"password": true` for the token. In Codex, use the following user configuration with `NAVLY_TOKEN` supplied by your private environment.
@@ -77,4 +83,4 @@ For Vibe publishing, select a standalone HTML file or a static build directory w
 
 Revoke or rotate a token in your account if exposed. Consult the [privacy policy](https://navly.me/privacy) and [terms](https://navly.me/terms) before connecting an assistant.
 
-[Shared library](https://github.com/gbxhq/ilinks-mcp) · [Report an issue without credentials](https://github.com/gbxhq/ilinks-mcp/issues)
+[Navly support](mailto:support@navly.me) · [Shared library](https://github.com/gbxhq/ilinks-mcp) · [Report an issue without credentials](https://github.com/gbxhq/ilinks-mcp/issues)

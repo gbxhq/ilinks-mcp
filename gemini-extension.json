@@ -1,6 +1,6 @@
 {
   "name": "navly-bookmarks",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Search and organize Navly bookmarks, folders and Markdown notes, check storage and publish static Vibe sites with a local MCP server.",
   "settings": [
     {
@@ -16,11 +16,15 @@
       "args": [
         "-y",
         "--ignore-scripts",
+        "--maxsockets=4",
+        "--fetch-timeout=25000",
+        "--fetch-retry-mintimeout=1200",
         "https://navly.me/agent/navly-mcp.tgz"
       ],
       "env": {
         "NAVLY_API_BASE": "https://navly.me"
       },
+      "timeout": 120000,
       "trust": false,
       "excludeTools": ["navly_configure_auth"]
     }

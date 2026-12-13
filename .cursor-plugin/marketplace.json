@@ -1,0 +1,14 @@
+{
+  "name": "navly-tools",
+  "owner": {
+    "name": "Navly",
+    "email": "support@navly.me"
+  },
+  "plugins": [
+    {
+      "name": "navly",
+      "source": "plugins/navly-cursor",
+      "description": "Find saved links and Markdown notes, organize bookmarks into folders, check storage, and publish a static Vibe site with a screenshot."
+    }
+  ]
+}

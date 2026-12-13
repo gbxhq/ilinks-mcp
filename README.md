@@ -6,11 +6,15 @@
 
 Use [Navly's local MCP server](./NAVLY.md) to organize bookmarks and folders, search Markdown notes, check account limits and publish static Vibe sites. The Navly package uses `NAVLY_TOKEN` and exposes `navly_*` tools. The Gemini CLI extension in this repository connects to Navly.
 
+[Antigravity setup](./plugins/navly-antigravity) · [Cursor and Grok Build setup](./plugins/navly-cursor) · [Gemini CLI setup](./NAVLY.md#gemini-cli)
+
 [![Add Navly to Kiro](https://kiro.dev/images/add-to-kiro.svg)](https://kiro.dev/launch/mcp/add?name=navly-bookmarks&config=%7B%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22--ignore-scripts%22%2C%22--maxsockets%3D4%22%2C%22--fetch-timeout%3D25000%22%2C%22--fetch-retry-mintimeout%3D1200%22%2C%22https%3A%2F%2Fraw.githubusercontent.com%2Fgbxhq%2Filinks-mcp%2F51b815ac3af67d0c0ce65e3072735093f74decef%2Fdistributions%2Fnavly%2F1.0.0%2Fnavly-mcp-1.0.0.tgz%22%5D%2C%22env%22%3A%7B%22NAVLY_API_BASE%22%3A%22https%3A%2F%2Fnavly.me%22%2C%22NAVLY_TOKEN%22%3A%22%24%7BNAVLY_TOKEN%7D%22%7D%2C%22disabled%22%3Afalse%2C%22autoApprove%22%3A%5B%5D%2C%22disabledTools%22%3A%5B%22navly_configure_auth%22%5D%7D)
 
 Set `NAVLY_TOKEN` in Kiro's private environment before connecting. [Navly privacy policy](https://navly.me/privacy) · [Navly support](mailto:support@navly.me)
 
 [**iLinks（炫猿导航）**](https://xydh.fun/) 是在线个人导航和云端笔记服务。[ilinks.fun](https://ilinks.fun/) 也属于 iLinks，承载 [Vibe 作品广场](https://ilinks.fun/vibe)和作品子域名。这里开源的是连接客户端的 MCP 服务，安装它不会部署网站。iLinks 与 Navly 使用各自的域名和账号令牌。
+
+[Glama 的共享版工具目录](https://glama.ai/mcp/servers/gbxhq/ilinks-mcp)可用于查看 `ilinks_*` 工具的说明。Navly 专用版使用 `navly_*` 工具，见[独立配置](./NAVLY.md)。请在本地客户端配置令牌，不要把令牌粘贴到第三方目录或对话中。
 
 无论您使用的是 **WorkBuddy**、各类桌面 AI 助手，还是自建的 Agent 系统，都可以直接接入。您只需要像平常聊天一样对 Agent 发出自然语言指令，就能完成书签与文件夹的检索、添加、智能归类、更新、删除与容量治理。
 

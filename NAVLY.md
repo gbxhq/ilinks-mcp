@@ -45,6 +45,14 @@ Set the token in the client's secret store, or replace the marker only in privat
 }
 ```
 
+### Antigravity
+
+Use the [Antigravity plugin](https://github.com/gbxhq/ilinks-mcp/tree/main/plugins/navly-antigravity) with a local Node.js installation. The plugin prompts for the token when you enable it and disables the session-switching tool. For an initial check, ask how much storage is available.
+
+### Cursor and Grok Build
+
+The [plugin folder](https://github.com/gbxhq/ilinks-mcp/tree/main/plugins/navly-cursor) contains configuration for the local server. Use a private plugin credential. If you have access only to a shared credential setting, configure the server in a personal MCP client instead.
+
 ### Gemini CLI
 
 For versions with extension support, run `gemini extensions install https://github.com/gbxhq/ilinks-mcp`. Review the [manifest](./gemini-extension.json) and enter the Navly token only in the secure extension setting. The extension excludes the session-switching tool and leaves tool approvals enabled. Run `gemini mcp list` to inspect the connection.

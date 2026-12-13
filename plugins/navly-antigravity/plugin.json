@@ -1,0 +1,27 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "navly",
+  "version": "1.0.0",
+  "description": "Find saved links and Markdown notes, organize bookmarks into folders, check storage, and publish a static Vibe site with a screenshot.",
+  "author": {
+    "name": "Navly",
+    "url": "https://navly.me/"
+  },
+  "homepage": "https://github.com/gbxhq/ilinks-mcp/blob/main/NAVLY.md",
+  "repository": "https://github.com/gbxhq/ilinks-mcp",
+  "keywords": [
+    "bookmarks",
+    "notes",
+    "markdown",
+    "productivity",
+    "startpage",
+    "navly"
+  ],
+  "logo": "assets/logo.png",
+  "displayName": "Navly",
+  "suggestedPrompts": [
+    "Check my Navly storage without changing anything.",
+    "Find my saved Navly links about accessible design.",
+    "Suggest folders for my unsorted bookmarks and wait for approval."
+  ]
+}

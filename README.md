@@ -6,7 +6,7 @@
 
 Use [Navly's local MCP server](./NAVLY.md) to organize bookmarks and folders, search Markdown notes, check account limits and publish static Vibe sites. The Navly package uses `NAVLY_TOKEN` and exposes `navly_*` tools. The Gemini CLI extension in this repository connects to Navly.
 
-[![Add Navly to Kiro](https://kiro.dev/images/add-to-kiro.svg)](https://kiro.dev/launch/mcp/add?name=navly-bookmarks&config=%7B%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22--ignore-scripts%22%2C%22--maxsockets%3D4%22%2C%22--fetch-timeout%3D25000%22%2C%22--fetch-retry-mintimeout%3D1200%22%2C%22https%3A%2F%2Fnavly.me%2Fagent%2Fnavly-mcp.tgz%22%5D%2C%22env%22%3A%7B%22NAVLY_API_BASE%22%3A%22https%3A%2F%2Fnavly.me%22%2C%22NAVLY_TOKEN%22%3A%22%24%7BNAVLY_TOKEN%7D%22%7D%2C%22disabled%22%3Afalse%2C%22autoApprove%22%3A%5B%5D%2C%22disabledTools%22%3A%5B%22navly_configure_auth%22%5D%7D)
+[![Add Navly to Kiro](https://kiro.dev/images/add-to-kiro.svg)](https://kiro.dev/launch/mcp/add?name=navly-bookmarks&config=%7B%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22--ignore-scripts%22%2C%22--maxsockets%3D4%22%2C%22--fetch-timeout%3D25000%22%2C%22--fetch-retry-mintimeout%3D1200%22%2C%22https%3A%2F%2Fraw.githubusercontent.com%2Fgbxhq%2Filinks-mcp%2F51b815ac3af67d0c0ce65e3072735093f74decef%2Fdistributions%2Fnavly%2F1.0.0%2Fnavly-mcp-1.0.0.tgz%22%5D%2C%22env%22%3A%7B%22NAVLY_API_BASE%22%3A%22https%3A%2F%2Fnavly.me%22%2C%22NAVLY_TOKEN%22%3A%22%24%7BNAVLY_TOKEN%7D%22%7D%2C%22disabled%22%3Afalse%2C%22autoApprove%22%3A%5B%5D%2C%22disabledTools%22%3A%5B%22navly_configure_auth%22%5D%7D)
 
 Set `NAVLY_TOKEN` in Kiro's private environment before connecting. [Navly privacy policy](https://navly.me/privacy) · [Navly support](mailto:support@navly.me)
 

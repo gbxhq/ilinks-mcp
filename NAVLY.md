@@ -22,7 +22,9 @@ Navly MCP 1.0.0 exposes 21 tools with the `navly_` prefix. It can create, edit a
 3. Use a secret input or the client's private environment to provide `NAVLY_TOKEN`. Keep the API base at `https://navly.me`. Never use a token from another product. Never share a token in chat or commit it to a repository.
 4. Restart the connection. Check the server's tool list and call `navly_get_quota` for a read-only account check before making any changes.
 
-This configuration downloads the current package from Navly. Set the token in the client's secret store, or replace the marker only in private settings. Do not put the token in a shared project file.
+These settings pin the Navly 1.0.0 archive to a specific Git commit. The [archive and inspection instructions](https://github.com/gbxhq/ilinks-mcp/tree/51b815ac3af67d0c0ce65e3072735093f74decef/distributions/navly/1.0.0) include the SHA-256 checksum `afb4b28bce20243644eac3d6a74a7f58fa273775a8c031a190a4e5f890110959`. This covers the original archive. npm resolves transitive dependencies at install time.
+
+Set the token in the client's secret store, or replace the marker only in private settings. Do not put the token in a shared project file.
 
 ```json
 {
@@ -32,7 +34,7 @@ This configuration downloads the current package from Navly. Set the token in th
       "args": [
         "-y",
         "--ignore-scripts",
-        "https://navly.me/agent/navly-mcp.tgz"
+        "https://raw.githubusercontent.com/gbxhq/ilinks-mcp/51b815ac3af67d0c0ce65e3072735093f74decef/distributions/navly/1.0.0/navly-mcp-1.0.0.tgz"
       ],
       "env": {
         "NAVLY_API_BASE": "https://navly.me",
@@ -47,7 +49,7 @@ This configuration downloads the current package from Navly. Set the token in th
 
 For versions with extension support, run `gemini extensions install https://github.com/gbxhq/ilinks-mcp`. Review the [manifest](./gemini-extension.json) and enter the Navly token only in the secure extension setting. The extension excludes the session-switching tool and leaves tool approvals enabled. Run `gemini mcp list` to inspect the connection.
 
-The first connection downloads dependencies from Navly, GitHub and the npm registry. Allow up to two minutes. If you see a network timeout, check access to these hosts and run `gemini mcp list` again. A connected server still needs a valid token for account operations.
+The first connection downloads the server and dependencies from GitHub and the npm registry. Allow up to two minutes. If you see a network timeout, check access to these hosts and run `gemini mcp list` again. A connected server still needs a valid token for account operations.
 
 ### Kiro
 
@@ -60,7 +62,7 @@ In Claude Desktop or Cursor, use the stdio settings above in your personal MCP c
 ```toml
 [mcp_servers.navly-bookmarks]
 command = "npx"
-args = ["-y", "--ignore-scripts", "https://navly.me/agent/navly-mcp.tgz"]
+args = ["-y", "--ignore-scripts", "https://raw.githubusercontent.com/gbxhq/ilinks-mcp/51b815ac3af67d0c0ce65e3072735093f74decef/distributions/navly/1.0.0/navly-mcp-1.0.0.tgz"]
 env_vars = ["NAVLY_TOKEN"]
 disabled_tools = ["navly_configure_auth"]
 startup_timeout_sec = 90

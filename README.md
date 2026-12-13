@@ -2,6 +2,12 @@
 
 `ilinks-mcp` 是 iLinks / Navly 的官方 [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) 服务，支持书签、笔记管理和 Vibe 静态作品发布。
 
+**[Navly MCP](./NAVLY.md)** · [Navly](https://navly.me/) · [AI Connect](https://navly.me/Me?tab=aiConnect) · [Agent instructions](https://navly.me/agent/SKILL.md)
+
+Use [Navly's local MCP server](./NAVLY.md) to organize bookmarks and folders, search Markdown notes, check account limits and publish static Vibe sites. The Navly package uses `NAVLY_TOKEN` and exposes `navly_*` tools. The Gemini CLI extension in this repository connects to Navly.
+
+[**iLinks（炫猿导航）**](https://xydh.fun/) 是在线个人导航和云端笔记服务。[ilinks.fun](https://ilinks.fun/) 也属于 iLinks，承载 [Vibe 作品广场](https://ilinks.fun/vibe)和作品子域名。这里开源的是连接客户端的 MCP 服务，安装它不会部署网站。iLinks 与 Navly 使用各自的域名和账号令牌。
+
 无论您使用的是 **WorkBuddy**、各类桌面 AI 助手，还是自建的 Agent 系统，都可以直接接入。您只需要像平常聊天一样对 Agent 发出自然语言指令，就能完成书签与文件夹的检索、添加、智能归类、更新、删除与容量治理。
 
 ---
@@ -49,7 +55,7 @@
 
 ## 发布 Vibe 作品
 
-在 iLinks 控制台的「AI 接入」安装官方 Skill 并配置账号 Token。制作好作品后，对 Agent 说「把这个计时器发布到 iLinks，路径用 timer-demo」。海外版设置 `ILINKS_API_BASE=https://navly.me` 和 Navly 账号 Token，然后说 “Publish this timer to Navly using the path timer-demo.”
+在 iLinks 控制台的「AI 接入」安装官方 Skill 并配置账号 Token。制作好作品后，对 Agent 说「把这个计时器发布到 iLinks，路径用 timer-demo」。使用 Navly 时，请按 [Navly 独立接入指南](./NAVLY.md) 配置 `NAVLY_TOKEN`，然后说 “Publish this timer to Navly using the path timer-demo.”
 
 单文件作品可直接告诉 Agent「把 timer.html 发布到 iLinks」，Skill 会将所选文件作为首页。作品若引用本地脚本、样式、图片等资源，请提供包含这些资源和入口 `index.html` 的构建目录（如 `dist`），并使用相对资源路径。发布目录中的内容会公开，请在构建前移除密钥与隐私数据。依赖后端程序、服务端渲染或数据库的作品需要先导出可独立运行的静态版。
 

@@ -1,0 +1,28 @@
+{
+  "name": "navly-bookmarks",
+  "version": "1.0.0",
+  "description": "Search and organize Navly bookmarks, folders and Markdown notes, check storage and publish static Vibe sites with a local MCP server.",
+  "settings": [
+    {
+      "name": "Navly token",
+      "description": "Your personal token from https://navly.me/Me?tab=aiConnect",
+      "envVar": "NAVLY_TOKEN",
+      "sensitive": true
+    }
+  ],
+  "mcpServers": {
+    "navly-bookmarks": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "--ignore-scripts",
+        "https://navly.me/agent/navly-mcp.tgz"
+      ],
+      "env": {
+        "NAVLY_API_BASE": "https://navly.me"
+      },
+      "trust": false,
+      "excludeTools": ["navly_configure_auth"]
+    }
+  }
+}
